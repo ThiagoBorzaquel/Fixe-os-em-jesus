@@ -2,8 +2,9 @@ name: Atualizar devocional diário
 
 on:
   schedule:
-    # 08:00 UTC = 05:00 em Brasília (UTC-3, sem horário de verão)
-    - cron: "0 8 * * *"
+    # Tentativas horárias entre 05:00 e 14:00 em Brasília.
+    # GitHub Actions pode atrasar execuções agendadas em horários de pico.
+    - cron: "0 8-17 * * *"
   workflow_dispatch:
   push:
     paths:
